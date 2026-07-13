@@ -28,6 +28,10 @@ tfbuild:
 	${docker} build ./terraform -t ${repo}/devtf:${tag}
 	${docker} tag ${repo}/devtf:${tag} ${repo}/devtf:latest
 
+opsbuild:
+	${docker} build ./devops -t ${repo}/devops:${tag}
+	${docker} tag ${repo}/devops:${tag} ${repo}/devops:latest
+
 pythonbuild:
 	${docker} build ./python -t ${repo}/devpython:${tag}
 	${docker} tag ${repo}/devpython:${tag} ${repo}/devpython:latest
@@ -43,5 +47,7 @@ clean:
 		xargs -n 1 printf '${repo}/devtf:%s\n' | xargs -n 1 ${docker} rmi
 	${docker} images | grep ${repo}/devpython | awk '{print $2}' | tail -n +3 | \
 		xargs -n 1 printf '${repo}/devpython:%s\n' | xargs -n 1 ${docker} rmi
+	${docker} images | grep ${repo}/devops | awk '{print $2}' | tail -n +3 | \
+		xargs -n 1 printf '${repo}/devops:%s\n' | xargs -n 1 ${docker} rmi
 
-.PHONY: dbuild dpush clean gobuild nodebuild scalabuild tfbuild pythonbuild
+.PHONY: dbuild dpush clean gobuild nodebuild scalabuild tfbuild opsbuild pythonbuild
