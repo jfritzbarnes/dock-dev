@@ -28,6 +28,10 @@ tfbuild:
 	podman build ./terraform -t ${repo}/devtf:${tag}
 	podman tag ${repo}/devtf:${tag} ${repo}/devtf:latest
 
+opsbuild:
+	podman build ./devops -t ${repo}/devops:${tag}
+	podman tag ${repo}/devops:${tag} ${repo}/devops:latest
+
 pythonbuild:
 	podman build ./python -t ${repo}/devpython:${tag}
 	podman tag ${repo}/devpython:${tag} ${repo}/devpython:latest
@@ -43,5 +47,7 @@ clean:
 		xargs -n 1 printf '${repo}/devtf:%s\n' | xargs -n 1 podman rmi
 	podman images | grep ${repo}/devpython | awk '{print $2}' | tail -n +3 | \
 		xargs -n 1 printf '${repo}/devpython:%s\n' | xargs -n 1 podman rmi
+	podman images | grep ${repo}/devops | awk '{print $2}' | tail -n +3 | \
+		xargs -n 1 printf '${repo}/devops:%s\n' | xargs -n 1 podman rmi
 
-.PHONY: dbuild dpush clean gobuild nodebuild scalabuild tfbuild pythonbuild
+.PHONY: dbuild dpush clean gobuild nodebuild scalabuild tfbuild opsbuild pythonbuild
